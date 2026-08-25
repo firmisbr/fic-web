@@ -1,0 +1,14 @@
+# Pacotes gerados localmente
+*.zip
+*.crx
+*.pem
+
+# Logs e arquivos temporários
+*.log
+.DS_Store
+Thumbs.db
+
+# Diretórios de ferramentas
+node_modules/
+.vscode/
+.idea/

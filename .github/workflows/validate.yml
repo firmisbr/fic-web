@@ -1,0 +1,43 @@
+name: Validate extension
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate JavaScript
+        run: |
+          node --check popup.js
+          node --check background.js
+
+      - name: Validate Manifest V3
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+          if (manifest.manifest_version !== 3) throw new Error('Manifest V3 required');
+          if (manifest.name !== 'Firmis Image Converter (FIC WEB)') throw new Error('Unexpected extension name');
+          if (manifest.side_panel?.default_path !== 'popup.html') throw new Error('Side Panel path missing');
+          if (manifest.icons?.['128'] !== 'logo-ficweb.png') throw new Error('Logo icon missing');
+          for (const file of ['popup.html', 'popup.css', 'popup.js', 'background.js', 'logo-ficweb.png']) {
+            if (!fs.existsSync(file)) throw new Error(`Missing file: ${file}`);
+          }
+          console.log('Manifest and required files are valid.');
+          NODE

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firmis Image Converter (FIC WEB)</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <img class="brand-logo" src="logo-ficweb.png" alt="FIC WEB">
+      <div class="brand-copy">
+        <h1>FIC WEB</h1>
+        <p>Firmis Image Converter</p>
+      </div>
+      <span class="local-badge">local</span>
+      <button class="icon-button settings-button" id="settingsButton" type="button" aria-label="Abrir configurações" aria-expanded="false" title="Configurações">⚙</button>
+    </header>
+
+    <section class="settings-panel hidden" id="settingsPanel" aria-label="Configurações">
+      <div class="settings-heading">
+        <div>
+          <span class="eyebrow">PREFERÊNCIAS</span>
+          <h2>Como o FIC WEB trabalha</h2>
+        </div>
+        <button class="close-button" id="closeSettingsButton" type="button" aria-label="Fechar configurações">×</button>
+      </div>
+
+      <fieldset class="setting-group">
+        <legend>Depois da conversão</legend>
+        <label class="choice-row">
+          <input type="radio" name="downloadMode" value="auto">
+          <span><strong>Baixar automaticamente</strong><small>O arquivo convertido começa a baixar na hora.</small></span>
+        </label>
+        <label class="choice-row">
+          <input type="radio" name="downloadMode" value="manual">
+          <span><strong>Baixar manualmente</strong><small>Mostra um botão de download em cada cartão.</small></span>
+        </label>
+      </fieldset>
+
+      <label class="setting-select" for="defaultFormat">
+        <span><strong>Formato padrão</strong><small>Usado automaticamente nas próximas imagens.</small></span>
+        <select id="defaultFormat">
+          <option value="image/png">PNG</option>
+          <option value="image/jpeg">JPG</option>
+          <option value="image/webp">WEBP</option>
+          <option value="image/avif">AVIF</option>
+        </select>
+      </label>
+
+      <label class="toggle-row" for="autoQuality">
+        <span><strong>Ajustar qualidade automaticamente</strong><small>Equilibra tamanho e qualidade conforme a imagem.</small></span>
+        <input id="autoQuality" type="checkbox">
+        <span class="toggle-ui" aria-hidden="true"></span>
+      </label>
+
+      <label class="quality-row" id="qualityRow" for="qualityRange">
+        <span>Qualidade fixa</span>
+        <input id="qualityRange" type="range" min="0.5" max="1" step="0.01" value="0.92">
+        <output id="qualityValue" for="qualityRange">92%</output>
+      </label>
+      <label class="setting-select" for="themeSelect">
+        <span><strong>Tema da extensão</strong><small>Escolha a aparência clara ou escura.</small></span>
+        <select id="themeSelect">
+          <option value="light">Claro</option>
+          <option value="dark">Escuro</option>
+        </select>
+      </label>
+      <p class="settings-note" id="settingsNote">As configurações são salvas automaticamente neste navegador.</p>
+    </section>
+
+    <section class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Solte uma ou mais imagens aqui ou clique para escolher">
+      <input id="fileInput" type="file" accept="image/*" multiple hidden>
+      <div class="drop-icon" aria-hidden="true"><span>+</span></div>
+      <strong id="dropTitle">Solte suas imagens aqui</strong>
+      <span id="dropHint">de uma página ou do computador</span>
+      <span class="formats">JPG · PNG · WEBP · GIF · AVIF</span>
+    </section>
+
+    <section class="results hidden" id="resultsPanel" aria-live="polite">
+      <div class="results-heading">
+        <div>
+          <span class="eyebrow">CONVERSÕES</span>
+          <h2>Imagens <span class="count" id="cardCount">0</span></h2>
+        </div>
+        <div class="results-actions">
+          <button class="text-button" id="downloadAllButton" type="button" disabled>↓ Baixar tudo</button>
+          <button class="text-button" id="clearButton" type="button">Limpar tudo</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <p class="status" id="status" role="status"></p>
+    <footer>FIC WEB <span>·</span> processamento local e rápido</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
